@@ -15,10 +15,5 @@ This could be done in parallel with the other tasks leading up to June since it 
 
 - come up with a design around defining a set of limits enforced on user submitted jobs. maybe an rfc needed to formally define the limits and how job priorities are calculated?
 
-### front end interface to getting job usage data, which would be used to create reports for job usage - due date May 29
-
-- work is relevant to flux-framework/flux-core PR #2880  
-
-
 #### additional features that would be very useful to have by day 1
 - script to push existing Slurm associations to Flux association table so we don't have to re-add everyone to Flux's accounting database
