@@ -6,12 +6,12 @@
 
 This could be done in parallel with the other tasks leading up to June since it is not entirely related to the functionality within flux-accounting.
 
-### user/accounting database creation to store user data, limits (also known as **associations**) - due date May 1
+### user/accounting database creation to store user data, limits (also known as **associations**) - due date May 8
 
-- **end criteria**: be able to add/remove a user to the database, edit limits
+- **end criteria**: be able to add/remove a user to the database, edit values in a table
 - front end tool or command line args to add new users
 
-### user policy limit design - due date May 8
+### user policy limit design - due date May 29
 
 - come up with a design around defining a set of limits enforced on user submitted jobs. maybe an rfc needed to formally define the limits and how job priorities are calculated?
 
