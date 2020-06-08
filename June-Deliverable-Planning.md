@@ -16,20 +16,28 @@
 - SQLite queries are powerful, but they can be tedious to write. front-end tools would make adding users, editing fields in a table faster and more convenient
 
 **end criteria**: be able to add/remove a user to, edit values in the association table with command line arguments
-### user policy limit design [due date June 5]
 
-- come up with a design around defining a set of limits enforced on user submitted jobs. maybe an RFC is needed to formally define the limits and how job priorities are calculated?
+### Checklist (direct with flux-accounting repo)
 
----
+- script to create a SQLite database with a table to store user information ✓
+- front end tool to interact with SQLite database from directory where file is 
+located instead of launching into a SQLite shell ✓
+- definition of user policy limits in accounting database: max jobs, shares, max wall time 
+per job ✓
+- integration with Flux install so that it gets installed as a module with the
+system instance
 
-## post-June 30 feature list
+### Checklist (maybe not directly related to flux-accounting repo)
 
-### dynamic limits: fairshare, age, QOS?
-
-- implementation of a possible change in job priority after submission. would require access to job history DB to look at past usage and knowledge of how long a job is sitting in a queue to determine its age. 
-
----
-
-##  additional features that would be very useful to have by day 1
-
-- script to push existing Slurm associations to Flux association table so we don't have to re-add everyone to Flux's accounting database
+ - enforce user policy limits when users exceed the limits defined in the 
+ association table (when a user submits a request for an allocation, perform a
+ check on this table to see if they have already reached their max limits)
+ - incorporate __static__ multi-factor priorities (job size and the queue they request)
+ to generate an initial job priority
+     - in Slurm, these limits are defined in a configuration file (/etc/slurm/slurm.conf)
+     
+- integrate __dynamic__ multi-factor priorities (age of submission, fair-share)
+to further refine a job's priority
+     - fair-share specifically would need to look at job history and past resource
+     usage to calculate fair share values (so, I think this would need information 
+     from the job-archive module)
