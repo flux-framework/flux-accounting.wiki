@@ -21,3 +21,17 @@ This document plans to outline the testing plan for the first stage of flux-acco
 
 ##### comparison between `sacctmgr` and `flux account`
 
+| `sacctmgr`             | `flux account`                |
+| ---------------------- | ----------------------------- |
+| `sacctmgr add user`    | `flux account add-user`       |
+| `sacctmgr delete user` | `flux account delete-user`    |
+| `sacctmgr list user`   | `flux account view-user`      |
+| `sacctmgr modify user` | `flux account edit-user`      |
+
+### job-archive
+
+##### accessibility of job archive
+
+- do job records contain the necessary data? are there types of data missing?
+- is it relatively straightforward to gather and parse job record data from the job archive?
+- do you see yourself writing your own scripts to parse job data to build your reports or will a front-end interface to the job-archive be more useful?  
