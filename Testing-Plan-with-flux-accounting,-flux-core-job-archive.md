@@ -35,3 +35,9 @@ This document plans to outline the testing plan for the first stage of flux-acco
 - do job records contain the necessary data? are there types of data missing?
 - is it relatively straightforward to gather and parse job record data from the job archive?
 - do you see yourself writing your own scripts to parse job data to build your reports or will a front-end interface to the job-archive be more useful?  
+
+### testing environment details (job-archive)
+
+##### option 1: launch into a single user instance and submit a bunch of jobs
+
+##### option 2: launch into interactive Docker image
