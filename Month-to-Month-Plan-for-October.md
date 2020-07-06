@@ -12,7 +12,7 @@
 ### August
 
 ##### integrate multi-factor job priority calculation into job submission
-- continuation of discussions on GitHub issues
+- continuation of discussions on GitHub issues ([#8](https://github.com/flux-framework/flux-accounting/issues/8), [#9](https://github.com/flux-framework/flux-accounting/issues/9))
 
 ### September
 
