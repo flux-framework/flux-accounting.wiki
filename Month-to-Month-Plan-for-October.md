@@ -5,6 +5,7 @@
 - [#21](https://github.com/flux-framework/flux-accounting/pull/21) - add configurable database path for FluxAccounting.db for both creation of database and utilization of subcommands
 
 ##### set up testing environment for flux-accounting
+- [testing page](https://github.com/flux-framework/flux-accounting/wiki/Testing-Plan-with-flux-accounting,-flux-core-job-archive)
 - single user instance? or interactive Docker image with flux-accounting?
 - feedback from Ryan Day on flux-accounting, job archive
 
