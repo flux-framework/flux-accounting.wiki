@@ -40,4 +40,95 @@ This document plans to outline the testing plan for the first stage of flux-acco
 
 ##### option 1: launch into a single user instance and submit a bunch of jobs
 
-##### option 2: launch into interactive Docker image
+##### option 2: launch into interactive Docker container
+
+### Option 2 Setup Instructions and Examples
+
+- from terminal, check Docker version:
+
+```
+$ moussa1@trinity1 ~$ docker --version
+Docker version 19.03.8, build afacb8b
+```
+
+- pull down `fluxorama-with-accounting` image from [Docker Hub](https://hub.docker.com/r/moussa1/fluxorama-with-accounting):
+
+```
+moussa1@trinity1 ~$ docker pull moussa1/fluxorama-with-accounting
+Using default tag: latest
+latest: Pulling from moussa1/fluxorama-with-accounting
+.
+.
+.
+Digest: sha256:a5ea6d8b185521a5277f2efaacb811ef69dedd41c99f918a1a791a15a3d1eab8
+Status: Downloaded newer image for moussa1/fluxorama-with-accounting:latest
+docker.io/moussa1/fluxorama-with-accounting:latest
+```
+
+- run Docker container with the following command:
+
+```
+moussa1@trinity1 ~$ docker run -ti --privileged=true -v /sys/fs/cgroup:/sys/fs/cgroup:ro -p 8080:7681 moussa1/fluxorama-with-accounting
+```
+
+- then, from your web browser, go to **localhost:8080**. This will bring up a terminal in your browser from which you can run `flux` commands:
+
+```
+Welcome to Flux-o-rama! A Flux system instance test environment and playground.
+[fluxuser@1880c353bc24 ~]$ flux --version
+commands:               0.17.0
+libflux-core:           0.17.0
+libflux-security:       0.4.0
+build-options:          +caliper+hwloc==1.11.6
+```
+
+- flux-accounting and it's database is installed to `/usr/lib64/flux-accounting/`:
+
+```
+.
+├── accounting
+│   ├── accounting_cli_functions.py
+│   ├── accounting_cli.py
+│   ├── create_db.py
+│   ├── db_creation.log
+│   ├── FluxAccounting.db               <---- DB is located here: /usr/lib64/flux-accounting/accounting/FluxAccounting.db
+│   ├── __init__.py
+├── AUTHORS
+├── CONTRIBUTING.md
+├── COPYING
+├── LICENSE -> COPYING
+├── Makefile
+├── NOTICE -> NOTICE.LLNS
+├── NOTICE.LLNS
+├── README.md
+├── requirements.txt
+├── setup.py
+├── test
+│   ├── FluxAccounting.db
+│   ├── __init__.py
+│   ├── test_accounting_cli.py
+│   ├── test_create_db.py
+│   └── test_example.py
+└── tox.ini
+```
+
+the user `fluxuser` has permissions to write/edit values in the database. you can run any of the `flux account commands`:
+
+```
+[fluxuser@68550e9b45da accounting]$ flux account -h
+usage: flux-account.py [-h] {view-user,add-user,delete-user,edit-user} ...
+
+Description: Translate command line arguments into SQLite instructions for the
+Flux Accounting Database.
+
+positional arguments:
+  {view-user,add-user,delete-user,edit-user}
+                        sub-command help
+    view-user           view a user's information in the accounting database
+    add-user            add a user to the accounting database
+    delete-user         remove a user from the accounting database
+    edit-user           edit a user's value
+
+optional arguments:
+  -h, --help            show this help message and exit
+```
