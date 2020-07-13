@@ -82,7 +82,7 @@ libflux-security:       0.4.0
 build-options:          +caliper+hwloc==1.11.6
 ```
 
-- flux-accounting and it's database is installed to `/usr/lib64/flux-accounting/`:
+- flux-accounting is installed to `/usr/lib64/flux-accounting/`:
 
 ```
 .
@@ -91,7 +91,6 @@ build-options:          +caliper+hwloc==1.11.6
 │   ├── accounting_cli.py
 │   ├── create_db.py
 │   ├── db_creation.log
-│   ├── FluxAccounting.db               <---- DB is located here: /usr/lib64/flux-accounting/accounting/FluxAccounting.db
 │   ├── __init__.py
 ├── AUTHORS
 ├── CONTRIBUTING.md
@@ -112,11 +111,19 @@ build-options:          +caliper+hwloc==1.11.6
 └── tox.ini
 ```
 
-the user `fluxuser` has permissions to write/edit values in the database. you can run any of the `flux account commands`:
+the database is located at `/usr/flux-db/`:
 
 ```
-[fluxuser@68550e9b45da accounting]$ flux account -h
-usage: flux-account.py [-h] {view-user,add-user,delete-user,edit-user} ...
+/usr/flux-db/
+└── FluxAccounting.db
+```
+
+the user `fluxuser` has permissions to write/edit values in the database. you can run any of the `flux account commands`; just remember to either specify the path to the database when running any of the commands, or be in the same directory as the database:
+
+```
+ [fluxuser@2baf5864c452 ~]$ flux account -h
+usage: flux-account.py [-h] [-p PATH]
+                       {view-user,add-user,delete-user,edit-user} ...
 
 Description: Translate command line arguments into SQLite instructions for the
 Flux Accounting Database.
@@ -131,4 +138,5 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
+  -p PATH, --path PATH  specify location of database file
 ```
