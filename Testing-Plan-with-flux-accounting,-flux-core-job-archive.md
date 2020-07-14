@@ -44,14 +44,14 @@ This document plans to outline the testing plan for the first stage of flux-acco
 
 ### Option 2 Setup Instructions and Examples
 
-- from your terminal, check Docker version:
+From your terminal, check your Docker version:
 
 ```
 $ moussa1@trinity1 ~$ docker --version
 Docker version 19.03.8, build afacb8b
 ```
 
-- pull down `fluxorama-with-accounting` image from [Docker Hub](https://hub.docker.com/r/moussa1/fluxorama-with-accounting):
+Pull down the `fluxorama-with-accounting` image from [Docker Hub](https://hub.docker.com/r/moussa1/fluxorama-with-accounting):
 
 ```
 moussa1@trinity1 ~$ docker pull moussa1/fluxorama-with-accounting
@@ -65,13 +65,13 @@ Status: Downloaded newer image for moussa1/fluxorama-with-accounting:latest
 docker.io/moussa1/fluxorama-with-accounting:latest
 ```
 
-- run Docker container with the following command:
+Run the Docker container with the following command:
 
 ```
 moussa1@trinity1 ~$ docker run -ti --privileged=true -v /sys/fs/cgroup:/sys/fs/cgroup:ro -p 8080:7681 moussa1/fluxorama-with-accounting
 ```
 
-- then, from your web browser, go to **localhost:8080**. This will bring up a terminal in your browser from which you can run `flux` commands:
+Then, from your web browser, go to **localhost:8080**. This will bring up an interactive terminal in your browser from which you can run `flux` commands:
 
 ```
 Welcome to Flux-o-rama! A Flux system instance test environment and playground.
@@ -82,7 +82,7 @@ libflux-security:       0.4.0
 build-options:          +caliper+hwloc==1.11.6
 ```
 
-- flux-accounting is installed to `/usr/lib64/flux-accounting/`:
+flux-accounting is installed to `/usr/lib64/flux-accounting/`:
 
 ```
 .
@@ -111,14 +111,14 @@ build-options:          +caliper+hwloc==1.11.6
 └── tox.ini
 ```
 
-the database is located at `/usr/flux-db/`:
+and the database (**FluxAccounting.db**) is located at `/usr/flux-db/`:
 
 ```
 /usr/flux-db/
 └── FluxAccounting.db
 ```
 
-the user `fluxuser` has permissions to write/edit values in the database. you can run any of the `flux account commands`; just remember to either specify the path to the database when running any of the commands, or be in the same directory as the database:
+The user `fluxuser` has permissions to write/edit values in the database. you can run any of the `flux account` commands; just remember to either specify the path to the database when running any of the commands, or be in the same directory as the database:
 
 ```
  [fluxuser@2baf5864c452 ~]$ flux account -h
