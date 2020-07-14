@@ -44,7 +44,7 @@ This document plans to outline the testing plan for the first stage of flux-acco
 
 ### Option 2 Setup Instructions and Examples
 
-- from terminal, check Docker version:
+- from your terminal, check Docker version:
 
 ```
 $ moussa1@trinity1 ~$ docker --version
