@@ -71,7 +71,20 @@ sqlite> .headers on
 Here are the contents of the `jobs` table in the job-archive DB:
 
 ```
-sqlite3> PRAGMA table_info(jobs);
+sqlite> PRAGMA table_info(jobs);
+cid         name        type        notnull     dflt_value  pk        
+----------  ----------  ----------  ----------  ----------  ----------
+0           id          CHAR(16)    0                       1         
+1           userid      INT         0                       0         
+2           ranks       TEXT        0                       0         
+3           t_submit    REAL        0                       0         
+4           t_sched     REAL        0                       0         
+5           t_run       REAL        0                       0         
+6           t_cleanup   REAL        0                       0         
+7           t_inactive  REAL        0                       0         
+8           eventlog    TEXT        0                       0         
+9           jobspec     TEXT        0                       0         
+10          R           TEXT        0                       0 
 ```
 
 flux-accounting is installed to `/usr/lib64/flux-accounting/`:
