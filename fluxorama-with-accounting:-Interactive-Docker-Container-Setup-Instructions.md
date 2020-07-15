@@ -39,7 +39,7 @@ build-options:          +caliper+hwloc==1.11.6
 You can submit jobs as **fluxuser**:
 
 ```
-[fluxuser@1880c353bc24 ~]$ flux mini submit -n 1 hostname
+[fluxuser@1880c353bc24 ~]$ flux mini submit -n 3 hostname
 2410550394880
 [fluxuser@1880c353bc24 ~]$
 ```
@@ -91,7 +91,10 @@ And we can write queries to get job info:
 
 ```
 sqlite> SELECT userid,id,t_submit,t_run,t_inactive,R from jobs;
-
+userid      id             t_submit          t_run           t_inactive        R                                                                            
+----------  -------------  ----------------  --------------  ----------------  -----------------------------------------------------------------------------
+2001        2410550394880  1594834322.78774  1594834322.808  1594834322.87507  {"version":1,"execution":{"R_lite":[{"rank":"0","children":{"core":"0-2"}}]}}
+2202        2054755975168  1594835454.78189  1594835454.801  1594835454.86345  {"version":1,"execution":{"R_lite":[{"rank":"0","children":{"core":"0"}}]}} 
 ```
 
 flux-accounting is installed to `/usr/lib64/flux-accounting/`:
