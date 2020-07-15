@@ -36,6 +36,44 @@ libflux-security:       0.4.0
 build-options:          +caliper+hwloc==1.11.6
 ```
 
+You can submit jobs as **fluxuser**:
+
+```
+[fluxuser@1880c353bc24 ~]$ flux mini submit -n 1 hostname
+2410550394880
+[fluxuser@1880c353bc24 ~]$
+```
+
+Or as another user:
+
+```
+[fluxuser@1880c353bc24 ~]$ sudo su user2
+[user2@1880c353bc24 fluxuser]$ flux mini submit -n 1 hostname
+20547559751680
+[user2@1880c353bc24 fluxuser]$
+```
+
+You can query and look at past jobs using Flux's job-archive module, which stores inactive jobs in a SQLite database. The DB is located at `/run/flux/jobs.db`:
+
+```
+[fluxuser@1880c353bc24 ~]$ sqlite3 /run/flux/jobs.db
+SQLite version 3.26.0 2018-12-01 12:34:55
+Enter ".help" for usage hints.
+sqlite>
+```
+
+Let's add some formatting to our queries to make output look nicer:
+
+```
+sqlite> .mode columns
+sqlite> .headers on
+```
+Here are the contents of the `jobs` table in the job-archive DB:
+
+```
+sqlite3> PRAGMA table_info(jobs);
+```
+
 flux-accounting is installed to `/usr/lib64/flux-accounting/`:
 
 ```
@@ -65,14 +103,14 @@ flux-accounting is installed to `/usr/lib64/flux-accounting/`:
 └── tox.ini
 ```
 
-and the database (**FluxAccounting.db**) is located at `/usr/flux-db/`:
+and the database (**FluxAccounting.db**) is located at `/flux-ba/`:
 
 ```
 /usr/flux-db/
 └── FluxAccounting.db
 ```
 
-The user `fluxuser` has permissions to write/edit values in the database. you can run any of the `flux account` commands; just remember to either specify the path to the database when running any of the commands, or be in the same directory as the database:
+The user `fluxuser` has permissions to write/edit values in the database. You can run any of the `flux account` commands; just remember to either specify the path to the database when running any of the commands, or be in the same directory as the database:
 
 ```
  [fluxuser@2baf5864c452 ~]$ flux account -h
