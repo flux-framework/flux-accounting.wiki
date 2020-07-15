@@ -87,6 +87,13 @@ cid         name        type        notnull     dflt_value  pk
 10          R           TEXT        0                       0 
 ```
 
+And we can write queries to get job info:
+
+```
+sqlite> SELECT userid,id,t_submit,t_run,t_inactive,R from jobs;
+
+```
+
 flux-accounting is installed to `/usr/lib64/flux-accounting/`:
 
 ```
