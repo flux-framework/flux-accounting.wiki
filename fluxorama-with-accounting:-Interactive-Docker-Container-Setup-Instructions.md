@@ -36,6 +36,8 @@ libflux-security:       0.4.0
 build-options:          +caliper+hwloc==1.11.6
 ```
 
+---
+
 You can submit jobs as **fluxuser**:
 
 ```
@@ -68,7 +70,7 @@ Let's add some formatting to our queries to make output look nicer:
 sqlite> .mode columns
 sqlite> .headers on
 ```
-Here are the contents of the `jobs` table in the job-archive DB:
+Here are the columns of the `jobs` table in the job-archive DB:
 
 ```
 sqlite> PRAGMA table_info(jobs);
@@ -96,6 +98,10 @@ userid      id             t_submit          t_run           t_inactive        R
 2001        2410550394880  1594834322.78774  1594834322.808  1594834322.87507  {"version":1,"execution":{"R_lite":[{"rank":"0","children":{"core":"0-2"}}]}}
 2202        2054755975168  1594835454.78189  1594835454.801  1594835454.86345  {"version":1,"execution":{"R_lite":[{"rank":"0","children":{"core":"0"}}]}} 
 ```
+
+_note: the information stored to the job-archive DB is not persistent through a system instance restart, so if you restart Flux, the job records will be cleared from the DB._
+
+---
 
 flux-accounting is installed to `/usr/lib64/flux-accounting/`:
 
@@ -133,7 +139,7 @@ and the database (**FluxAccounting.db**) is located at `/flux-ba/`:
 └── FluxAccounting.db
 ```
 
-The user `fluxuser` has permissions to write/edit values in the database. You can run any of the `flux account` commands; just remember to either specify the path to the database when running any of the commands, or be in the same directory as the database:
+The user **fluxuser** has permissions to write/edit values in the database. You can run any of the `flux account` commands; just remember to either specify the path to the database when running any of the commands, or be in the same directory as the database:
 
 ```
  [fluxuser@2baf5864c452 ~]$ flux account -h
