@@ -8,7 +8,7 @@ Docker version 19.03.8, build afacb8b
 Pull down the `fluxorama-with-accounting` image from [Docker Hub](https://hub.docker.com/r/moussa1/fluxorama-with-accounting):
 
 ```
-moussa1@trinity1 ~$ docker pull moussa1/fluxorama-with-accounting
+moussa1@trinity1 ~$ docker pull moussa1/fluxorama-with-accounting:latest
 Using default tag: latest
 latest: Pulling from moussa1/fluxorama-with-accounting
 .
@@ -19,7 +19,7 @@ Status: Downloaded newer image for moussa1/fluxorama-with-accounting:latest
 docker.io/moussa1/fluxorama-with-accounting:latest
 ```
 
-Run the Docker container with the following command:
+You can run the Docker container with the following command:
 
 ```
 moussa1@trinity1 ~$ docker run -ti --privileged=true -v /sys/fs/cgroup:/sys/fs/cgroup:ro -p 8080:7681 moussa1/fluxorama-with-accounting
@@ -55,10 +55,10 @@ Or as another user:
 [user2@1880c353bc24 fluxuser]$
 ```
 
-You can query and look at past jobs using Flux's job-archive module, which stores inactive jobs in a SQLite database. The DB is located at `/run/flux/jobs.db`:
+You can query and look at past jobs using Flux's **job-archive** module, which stores inactive jobs in a SQLite database. The DB is located at `/var/lib/flux/jobs.db`. You will need to `sudo` in order to read records from this database:
 
 ```
-[fluxuser@1880c353bc24 ~]$ sqlite3 /run/flux/jobs.db
+[fluxuser@1880c353bc24 ~]$ sudo sqlite3 /var/lib/flux/jobs.db
 SQLite version 3.26.0 2018-12-01 12:34:55
 Enter ".help" for usage hints.
 sqlite>
@@ -99,8 +99,6 @@ userid      id             t_submit          t_run           t_inactive        R
 2202        2054755975168  1594835454.78189  1594835454.801  1594835454.86345  {"version":1,"execution":{"R_lite":[{"rank":"0","children":{"core":"0"}}]}} 
 ```
 
-_note: the information stored to the job-archive DB is not persistent through a system instance restart, so if you restart Flux, the job records will be cleared from the DB._
-
 ---
 
 flux-accounting is installed to `/usr/lib64/flux-accounting/`:
@@ -132,11 +130,13 @@ flux-accounting is installed to `/usr/lib64/flux-accounting/`:
 └── tox.ini
 ```
 
-and the database (**FluxAccounting.db**) is located at `/flux-ba/`:
+and the database (**FluxAccounting.db**) is located at `/var/lib/flux-ba/`:
 
 ```
-/usr/flux-db/
+/var/lib/flux-ba/
 └── FluxAccounting.db
+
+0 directories, 1 file
 ```
 
 The user **fluxuser** has permissions to write/edit values in the database. You can run any of the `flux account` commands; just remember to either specify the path to the database when running any of the commands, or be in the same directory as the database:
