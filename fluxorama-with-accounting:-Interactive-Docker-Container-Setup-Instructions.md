@@ -1,3 +1,5 @@
+#### Interactive Docker Container Setup Instructions
+
 From your terminal, check your Docker version:
 
 ```
@@ -161,3 +163,27 @@ optional arguments:
   -h, --help            show this help message and exit
   -p PATH, --path PATH  specify location of database file
 ```
+
+#### Testing Guidelines/Questions
+
+##### flux-accounting commands
+
+- Is the help command (`flux account -h`) descriptive of the functionality available in flux-accounting?
+- Are the subcommands for adding, removing, and editing user values intuitive? 
+- Is it preferable to launch into a SQLite shell to interface with the database file? Is it more preferable to use the subcommands? Or is it more preferable to write your own interface to tailor your own needs?
+- Do any of the subcommands need a rework? 
+
+##### comparison between `sacctmgr` and `flux account`
+
+| `sacctmgr`             | `flux account`                |
+| ---------------------- | ----------------------------- |
+| `sacctmgr add user`    | `flux account add-user`       |
+| `sacctmgr delete user` | `flux account delete-user`    |
+| `sacctmgr list user`   | `flux account view-user`      |
+| `sacctmgr modify user` | `flux account edit-user`      |
+
+##### accessibility of job archive
+
+- Do job records contain the necessary data for usage reports? Are there types of data missing?
+- Is it relatively straightforward to gather and parse job record data from the job archive?
+- Do you see yourself writing your own scripts to parse job data to build your reports, or will a front-end interface to query the job-archive be more useful?  
