@@ -1,4 +1,4 @@
-#### Interactive Docker Container Setup Instructions
+### Interactive Docker Container Setup Instructions
 
 From your terminal, check your Docker version:
 
@@ -164,12 +164,12 @@ optional arguments:
   -p PATH, --path PATH  specify location of database file
 ```
 
-#### Testing Guidelines/Questions
+### Testing Guidelines/Questions
 
 ##### flux-accounting commands
 
 - Is the help command (`flux account -h`) descriptive of the functionality available in flux-accounting?
-- Are the subcommands for adding, removing, and editing user values intuitive? 
+- Are the subcommands for adding, removing, and editing user values intuitive and easy to use? 
 - Is it preferable to launch into a SQLite shell to interface with the database file? Is it more preferable to use the subcommands? Or is it more preferable to write your own interface to tailor your own needs?
 - Do any of the subcommands need a rework? 
 
