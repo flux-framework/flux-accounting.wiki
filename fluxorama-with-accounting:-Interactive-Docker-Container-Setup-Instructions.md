@@ -164,6 +164,32 @@ optional arguments:
   -p PATH, --path PATH  specify location of database file
 ```
 
+To add a user:
+
+```
+$ [fluxuser@3ffa37028c90 ~]$ flux account -p /var/lib/flux-ba/FluxAccounting.db add-user --username=user1 --admin-level=1 --account=acct --parent-acct=pacct --shares=10 --max-jobs=100 --max-wall-pj=1440
+```
+
+To view a user's information:
+
+```
+ [fluxuser@77d24257b7a8 ~]$ flux account -p /var/lib/flux-ba/FluxAccounting.db view-user user1
+   id_assoc  creation_time    mod_time  deleted user_name  admin_level account parent_acct  shares  max_jobs  max_wall_pj
+0         1     1595363552  1595363552        0     user1            1    acct       pacct      10       100         1440
+```
+
+To edit a user's information:
+
+```
+ [fluxuser@77d24257b7a8 ~]$ flux account -p /var/lib/flux-ba/FluxAccounting.db edit-user --username=user1 --field=max_jobs --new-value=200
+```
+
+And to remove a user:
+
+```
+[fluxuser@77d24257b7a8 ~]$ flux account -p /var/lib/flux-ba/FluxAccounting.db delete-user user1
+```
+
 ### Testing Guidelines/Questions
 
 ##### flux-accounting commands
