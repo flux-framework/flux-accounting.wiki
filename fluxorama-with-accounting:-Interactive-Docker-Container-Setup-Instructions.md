@@ -24,7 +24,7 @@ docker.io/moussa1/fluxorama-with-accounting:latest
 You can run the Docker container with the following command:
 
 ```
-moussa1@trinity1 ~$ docker run -ti --privileged=true -v /sys/fs/cgroup:/sys/fs/cgroup:ro -p 8080:7681 moussa1/fluxorama-with-accounting
+moussa1@trinity1 ~$ docker run -ti --privileged=true -v /sys/fs/cgroup:/sys/fs/cgroup:ro -p127.0.0.1:8000:7681 moussa1/fluxorama-with-accounting
 ```
 
 Then, from your web browser, go to **localhost:8080**. This will bring up an interactive terminal in your browser from which you can run `flux` commands:
