@@ -11,9 +11,12 @@
 
 ### August
 
-##### integrate multi-factor job priority calculation into job submission
-- continuation of discussions on GitHub issues ([#8](https://github.com/flux-framework/flux-accounting/issues/8), [#9](https://github.com/flux-framework/flux-accounting/issues/9))
-- to start, the focus should be on static job priority factors = job size factor, queue factor. as the priority calculator matures we can start to add dynamic factors = age factor, fair-share factor 
+##### integrate fairshare plugin to job priority
+
+Enable fairshare to help calculate job priorities on submission. Requires reads of flux-accounting DB, flux-core's job-archive DB, and flux-sched. Will later be integrated as a factor in a multi-factor job priority calculation. 
+
+- relevant docs: [fairshare documentation](https://github.com/flux-framework/flux-accounting/wiki/fairshare-documentation), [fairshare documentation as it relates to flux accounting, flux core's job archive](https://github.com/flux-framework/flux-accounting/wiki/fairshare-documentation-as-it-relates-to-flux-accounting,-flux-core's-job-archive)
+- relevant issues: [#7](https://github.com/flux-framework/flux-accounting/issues/7)
 
 ### September
 
