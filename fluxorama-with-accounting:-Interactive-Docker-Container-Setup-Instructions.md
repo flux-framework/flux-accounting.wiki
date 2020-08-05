@@ -27,7 +27,7 @@ You can run the Docker container with the following command:
 moussa1@trinity1 ~$ FLUXUSER_PASSWORD=foo docker run -e FLUXUSER_PASSWORD --tmpfs=/run -ti -v /sys/fs/cgroup:/sys/fs/cgroup:ro -p127.0.0.1:8000:7681 moussa1/fluxorama-with-accounting
 ```
 
-Then, from your web browser, go to **localhost:8080**. This will bring up an interactive terminal in your browser from which you can run `flux` commands:
+Then, from your web browser, go to **localhost:8000**. This will bring up an interactive terminal in your browser from which you can run `flux` commands:
 
 ```
 Welcome to Flux-o-rama! A Flux system instance test environment and playground.
