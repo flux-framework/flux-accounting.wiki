@@ -6,28 +6,28 @@ Represents the portion of the computing resources that have been allocated to di
 
 #### EXAMPLE
 
-| Account  | Share  |
+| Accounts | Share  |
 |----------|--------|
-|    A     |  40%   | 
+|    A     |  40%   |
 |    B     |  25%   |   
 |    C     |  20%   |    
 |    D     |  15%   |
 
 
-| A's Subaccount | Share |
-| -------------- | ----- |
-|    A1          |  10%  |
-|    A2          |  12%  |
-|    A3          |  10%  |
-|    A4          |   8%  |
-
-
-| A3's Subaccount | Share |
+| A's Subaccounts | Share |
 | --------------- | ----- |
-|      a1         |   1%  |
-|      a2         |   1%  |
-|      ...        |       |
-|      a10        |   1%  |
+|    A1           |  10%  |
+|    A2           |  12%  |
+|    A3           |  10%  |
+|    A4           |   8%  |
+
+
+| A3's Subaccounts | Share |
+| ---------------- | ----- |
+|      a1          |   1%  |
+|      a2          |   1%  |
+|      ...         |       |
+|      a10         |   1%  |
 
 
 A user's normalized shares:
@@ -38,7 +38,7 @@ A user's normalized shares:
 
 `S = (1/10) * (10/40) * (40/100) = 1/10 * 1/4 * 4/10 = 1/10` ➡️ 1% ✓
 
-### Normalized Usage 
+### Normalized Usage
 
 `U_N = U_user / U_total`
 
@@ -72,7 +72,7 @@ Another layer of "fairness" is taking into account the usage from other users in
 
 `F = 2^(-U_E/S)`
 
-where 
+where
 
 **U_E** = `U_A-child + ((U_E-parent - U_A-child) * S_child/S_all-siblings)`
 
@@ -84,15 +84,13 @@ where
 
 **S_all-siblings** = the shares allocated to all the children of the parent account
 
-## BIG EXAMPLE
+**Account A's Shares** = 40%
+- sub account B = 30% (one user: U1)
+- sub account C = 10% (two user's: U2, U3, each get 5%)
 
-**Account A's Share** = 40%
-- sub account B = 30% (one user U1)
-- sub account C = 10% (two user's U2, U3, each get 5%)
-
-**Account D's Share** = 60%
-- sub account E = 25% (one user U4)
-- sub account F = 35% (one user U5)
+**Account D's Shares** = 60%
+- sub account E = 25% (one user: U4)
+- sub account F = 35% (one user: U5)
 
 _Normalized Shares_
 
@@ -114,17 +112,17 @@ _Actual Usage_
 
 A's effective usage = U_1-E + U_2-E = `0.2 + 0.25` = **0.45**
 
+- B's effective usage = `0.2 + ((0.45 - 0.2) * 30/40)` = **0.3875**
+
+- C's effective usage = `0.25 + ((0.45 - 0.25) * 10/40)` = **0.3**
+
 D's effective usage = U_4-E = **0.25**
 
-B's effective usage = `0.2 + ((0.45 - 0.2) * 30/40)` = **0.3875**
+- E's effective usage = `0.25 + ((0.25 - 0.25) * 25/60)` = **0.25**
 
-C's effective usage = `0.25 + ((0.45 - 0.25) * 10/40)` = **0.3**
+- F's effective usage = `0 + ((0.25 - 0) * 35/60)` = **0.1458**
 
-E's effective usage = `0.25 + ((0.25 - 0.25) * 25/60)` = **0.25**
-
-F's effective usage = `0 + ((0.25 - 0) * 35/60)` = **0.1458**
-
-_User Effective Usage_
+_Users Effective Usage_
 
 U1 = `0.2 + ((0.3875 - 0.2) * 1/1)` = **0.3875**
 
