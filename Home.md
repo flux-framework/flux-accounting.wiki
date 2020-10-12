@@ -1,4 +1,4 @@
 # flux-accounting
 
-Bank and accounting development for Flux 
+bank and accounting development for Flux 
 
