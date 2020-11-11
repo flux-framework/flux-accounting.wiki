@@ -8,7 +8,7 @@ The amount of columns in **job_usage_factor_table** are determined by two parame
 
 **cluster_job_usage_factor_table**: stores past job usage factors for all jobs that run in the cluster. This table has the same usage period columns as **job_usage_factor_table** and is included in the job usage calculation for a specific user.
 
-* `job_archive_interface.py` gets new functions:
+`job_archive_interface.py` gets new functions:
 
 ```python
 def calc_usage_factor(jobs_conn, acct_conn, user, bank, priority_decay_half_life=None, priority_usage_reset_period=None,)
@@ -22,9 +22,17 @@ view_job_records(jobs_conn, output_file, user=user, before_end_time=(time.time()
 
 I modeled the usage factor calculation after [Slurm's](https://slurm.schedmd.com/classic_fair_share.html) model, which looks at the ratio of a user's historical usage to the rest of the cluster's historical usage.
 
-The past usage factors have a the decay factor (0.5) applied to them before they are added to the user's current usage factor. After the usage factor is calculated, it is written to **job_usage_factor_table** along with the other factors. The oldest factor gets removed from the table since it is no longer needed. 
+```python
+def apply_decay_factor(decay_factor, acct_conn, user=None, bank=None):
+```
 
-The same process is repeated for the cluster's historical job usage factor. 
+The past usage factors have a the decay factor D (0.5) applied to them before they are added to the user's current usage factor. 
 
-The two usage factors are then divided to get a ratio. 
+**usage_user_past** = `( D * Ulast_period) + (D * D * Uperiod-2) + ...`
+
+After the current usage factor is calculated, it is written to **job_usage_factor_table** along with the other, older factors. The oldest factor gets removed from the table since it is no longer needed. 
+
+The same process is repeated for the cluster's historical job usage factor.
+
+The two usage factors are then divided to get a ratio: `usage_user_historical / usage_cluster_historical`
 
