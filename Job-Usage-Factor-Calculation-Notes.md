@@ -115,3 +115,5 @@ The past usage factors have the decay factor applied to them: `[0.0, 0.0, 0.0, 0
 **usage_cluster_historical**:  (usage_cluster_current) + (usage_cluster_past) = 1404000.0000743866 
 
 **job usage factor**:  (usage_user_historical: 80015.0)  /  (usage_cluster_historical: 1404000.0000743866) = 0.05699
+
+I see this function being called as part of a script that gets run every _x_ period of time or so via `cron`, that would update the values for users in the `association_table`. 
