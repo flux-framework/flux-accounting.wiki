@@ -1,4 +1,4 @@
-* `create_db()` creates two new tables:
+* `create_db()` creates two new tables that are dynamically sized based on two options passed in when initially creating the database: `--priority-decay-half-life` and `--priority-usage-reset-period`. Eventually, I think we could create the FluxAccounting database with a configuration file, but for now, I pass them as options when running the `create-db` subcommand. When the FluxAccounting database gets created, there are now two additional tables that get created:
 
 **job_usage_factor_table**: stores past job usage factors per user in the association table
 
@@ -14,10 +14,10 @@ The amount of columns in **job_usage_factor_table** are determined by two parame
 def calc_usage_factor(jobs_conn, acct_conn, user, bank, priority_decay_half_life=None, priority_usage_reset_period=None,)
 ```
 
-The value of **priority_decay_half_life** determines how far back to go to retrieve jobs in the job-archive. The number of weeks is converted to seconds by multiplying it by 604800. It then uses `view_job_records` to filter out the job archive and retrieve a user's jobs that have completed in the time period specified. 
+The value of **priority_decay_half_life** determines how far back to go to retrieve jobs in the job-archive. The number of weeks is converted to seconds by multiplying it by 604800. It then uses `view_job_records()` to filter out the job archive and retrieve a user's jobs that have completed in the time period specified. 
 
 ```python
-view_job_records(jobs_conn, output_file, user=user, before_end_time=(time.time() - after_start_time))
+view_job_records(jobs_conn, output_file, user=user, after_start_time=(time.time() - after_start_time))
 ``` 
 
 I modeled the usage factor calculation after [Slurm's](https://slurm.schedmd.com/classic_fair_share.html) model, which looks at the ratio of a user's historical usage to the rest of the cluster's historical usage.
