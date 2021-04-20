@@ -1,3 +1,5 @@
+![calc_usage_factor() flowchart](https://github.com/cmoussa1/flux-accounting/blob/add.repo.diagram/images/calc_usage_factor%20flowchart.png)
+
 * `create_db()` creates a new table that is dynamically sized based on two options passed in when initially creating the database: `--priority-decay-half-life` and `--priority-usage-reset-period`. Eventually, I think we could create the FluxAccounting database with a configuration file, but for now, I pass them as options when running the `create-db` subcommand. When the FluxAccounting database gets created, there are now two additional tables that get created:
 
 **job_usage_factor_table**: stores past job usage factors per user in the association table
